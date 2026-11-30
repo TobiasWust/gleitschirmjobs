@@ -1,3 +1,1 @@
-import Job from "../page";
-
-export default Job;
+export { default, generateMetadata } from "../page";

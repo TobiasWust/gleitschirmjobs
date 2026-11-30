@@ -6,8 +6,10 @@ import Filterbar from "../components/Filterbar";
 import Sidebar from "../components/Sidebar";
 import Header from "../components/Header";
 import MobileFilter from "../components/MobileFilter";
+import { SITE_URL } from "../utils/jobPath";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Gleitschirmjobs - Die Jobbörse für Gleitschirmfliegende.",
   description: "Die Jobbörse für Gleitschirmfliegende im deutschsprachigen Raum! Finde spannende Jobs in Deutschland und Österreich. Wir verbinden Arbeitgebende und qualifizierte Fachkräfte im Bereich des Gleitschirmfliegens. Starte jetzt deine Karriere in der Luft!",
 };

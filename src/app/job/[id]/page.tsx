@@ -2,13 +2,24 @@ import { HiBuildingOffice, HiOutlineArrowTopRightOnSquare, HiUser } from "react-
 import { getCategoryNameById } from "../../../data/categories";
 import ApplyForm from "../../../components/ApplyForm";
 import { getJob } from "../../../utils/supabase/server";
+import { jobPath } from "../../../utils/jobPath";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+export async function generateMetadata({ params: { id } }: { params: { id: string } }): Promise<Metadata> {
+  const job = await getJob(id);
+  if (!job) return { robots: { index: false } };
+  return {
+    title: `${job.title} – ${job.company} | Gleitschirmjobs`,
+    description: job.description.replace(/\s+/g, " ").slice(0, 155),
+    alternates: { canonical: jobPath(job) },
+  };
+}
 
 export default async function Job({ params: { id } }: { params: { id: string } }) {
   const job = await getJob(id);
 
-  if (!job) {
-    return <div>Job {id} not found</div>
-  }
+  if (!job) notFound();
 
   const category = getCategoryNameById(job.categoryId);
 

@@ -5,7 +5,7 @@ import { getCategoryNameById } from "../data/categories";
 import { useFav } from "../store/useFav";
 import Link from "next/link";
 import { ClientJob } from "../types/supabaseTypes";
-import slugify from "slugify";
+import { jobPath } from "../utils/jobPath";
 
 export default function JobCard({ job }: { job: ClientJob }) {
   const toggleFav = useFav((state) => state.toggleFav);
@@ -21,7 +21,7 @@ export default function JobCard({ job }: { job: ClientJob }) {
 
   return (
     <article>
-      <Link href={`/job/${job.id}/${slugify(job.company)}-${slugify(job.title)}`}>
+      <Link href={jobPath(job)}>
         <div className={`card card-compact bg-base-200 w-full shadow-md ${job.highlight ? 'border-solid border-2 border-yellow-500' : ''} hover:shadow-secondary transition-shadow`}>
           <div className="card-body">
             <div className="flex justify-between">
