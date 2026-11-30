@@ -1,0 +1,40 @@
+{
+  "width": 1672,
+  "height": 941,
+  "aspect": "1672 / 941",
+  "focus": [
+    0.658,
+    0.564
+  ],
+  "color": "#168d89",
+  "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQBACdASoUAAsAPu1orU6ppiSiMAgBMB2JbACdMoR3JoHh/gMUkjHh1BXnYAAA/svlDlWii7oC6UJCK70KHvoUQtJL+2XqZh05GPb9WvbMn7f8Iap/+iGjHZ9WScH6kRH/vRnS6YAAAA==",
+  "transparent": false,
+  "sizes": "100vw",
+  "src": "/img/hero-960.webp",
+  "srcset": {
+    "avif": "/img/hero-480.avif 480w, /img/hero-960.avif 960w, /img/hero-1440.avif 1440w, /img/hero-1672.avif 1672w",
+    "webp": "/img/hero-480.webp 480w, /img/hero-960.webp 960w, /img/hero-1440.webp 1440w, /img/hero-1672.webp 1672w"
+  },
+  "mobile": {
+    "media": "(max-width: 640px)",
+    "ratio": "4:5",
+    "srcset": {
+      "avif": "/img/hero-mobile-480.avif 480w, /img/hero-mobile-753.avif 753w",
+      "webp": "/img/hero-mobile-480.webp 480w, /img/hero-mobile-753.webp 753w"
+    }
+  },
+  "bytes": {
+    "avif": {
+      "480": 5912,
+      "960": 16813,
+      "1440": 30870,
+      "1672": 38336
+    },
+    "webp": {
+      "480": 8222,
+      "960": 23322,
+      "1440": 41078,
+      "1672": 54196
+    }
+  }
+}

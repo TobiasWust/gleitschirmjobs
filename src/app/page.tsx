@@ -20,8 +20,8 @@ export default async function Home() {
 
   return (
     <main>
-      <section className="relative overflow-hidden bg-linear-to-br from-[#007f73] via-[#00897d] to-[#0b4f5c] text-white">
-        <Canopy />
+      <section className="relative overflow-hidden bg-[#0b4f5c] text-white">
+        <HeroBackground />
         <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-12 sm:pt-16">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-medium backdrop-blur">
             <span className="size-2 rounded-full bg-accent" />
@@ -73,20 +73,28 @@ function StaticJobList({ jobs }: { jobs: Awaited<ReturnType<typeof getActiveJobs
   );
 }
 
-/** Angedeuteter Gleitschirm als Hintergrund-Deko */
-function Canopy() {
+/** Illustration Alpental mit Gleitschirmen, links abgedunkelt für den Text */
+function HeroBackground() {
   return (
-    <svg
-      aria-hidden
-      viewBox="0 0 600 300"
-      className="pointer-events-none absolute -right-24 -top-6 w-[42rem] max-w-none text-white opacity-[0.12] sm:-right-10"
-    >
-      <path d="M40 150 Q300 -40 560 150 Q300 40 40 150Z" fill="currentColor" />
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => {
-        const x = 70 + i * 57.5;
-        return <line key={i} x1={x} y1={150 - Math.sin((i / 8) * Math.PI) * 88} x2="300" y2="290" stroke="currentColor" strokeWidth="1.5" />;
-      })}
-      <circle cx="300" cy="292" r="7" fill="currentColor" />
-    </svg>
+    <div aria-hidden className="pointer-events-none absolute inset-0">
+      <picture>
+        <source media="(max-width: 640px)" type="image/avif" srcSet="/img/hero-mobile-480.avif 480w, /img/hero-mobile-753.avif 753w" sizes="100vw" />
+        <source media="(max-width: 640px)" type="image/webp" srcSet="/img/hero-mobile-480.webp 480w, /img/hero-mobile-753.webp 753w" sizes="100vw" />
+        <source type="image/avif" srcSet="/img/hero-480.avif 480w, /img/hero-960.avif 960w, /img/hero-1440.avif 1440w, /img/hero-1672.avif 1672w" sizes="100vw" />
+        <img
+          src="/img/hero-960.webp"
+          srcSet="/img/hero-480.webp 480w, /img/hero-960.webp 960w, /img/hero-1440.webp 1440w, /img/hero-1672.webp 1672w"
+          sizes="100vw"
+          width={1672}
+          height={941}
+          alt=""
+          fetchPriority="high"
+          className="size-full bg-[#168d89] object-cover object-[70%_25%]"
+        />
+      </picture>
+      {/* Kontrast für Überschrift und Suche */}
+      <div className="absolute inset-0 bg-linear-to-r from-[#0b4f5c]/85 via-[#0b4f5c]/45 to-transparent max-sm:bg-[#0b4f5c]/55" />
+      <div className="absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-[#0b4f5c]/40 to-transparent" />
+    </div>
   );
 }
