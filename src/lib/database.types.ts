@@ -16,6 +16,7 @@ export type Database = {
           companyUrl: string | null
           created_at: string
           description: string
+          email: string
           employmentType: string[] | null
           highlight: boolean | null
           id: number
@@ -34,6 +35,7 @@ export type Database = {
           companyUrl?: string | null
           created_at?: string
           description: string
+          email: string
           employmentType?: string[] | null
           highlight?: boolean | null
           id?: number
@@ -52,6 +54,7 @@ export type Database = {
           companyUrl?: string | null
           created_at?: string
           description?: string
+          email?: string
           employmentType?: string[] | null
           highlight?: boolean | null
           id?: number

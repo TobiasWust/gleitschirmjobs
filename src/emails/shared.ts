@@ -17,8 +17,8 @@ const listingTypeNames: Record<string, string> = {
   offer: "Stellengesuch (Arbeitende)",
 };
 
-/** Job inkl. E-Mail, wie er aus der Datenbank kommt (die Spalte fehlt in den generierten Typen) */
-export type MailJob = Job & { email: string };
+/** Vollständige Zeile inkl. E-Mail, nur serverseitig verfügbar */
+export type MailJob = Job;
 
 export type ApplyFormData = { name: string; email: string; message: string };
 

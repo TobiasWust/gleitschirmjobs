@@ -1,9 +1,8 @@
 // Läuft bei jeder Netlify-Forms-Einsendung, die den Spamfilter passiert hat (Event "submission-created").
 
-import { createClient } from "@supabase/supabase-js";
 import pino from "pino";
-import type { Database } from "../../src/lib/database.types";
-import type { ApplyFormData, MailJob } from "../../src/emails/shared";
+import { createSupabaseAdmin } from "../../src/lib/supabaseAdmin";
+import type { ApplyFormData } from "../../src/emails/shared";
 import afterPost from "../../src/emails/afterPost";
 import afterApply from "../../src/emails/afterApply";
 import afterApplySender from "../../src/emails/afterApplySender";
@@ -14,11 +13,6 @@ type Submission = {
   payload: { form_name: string; data: Record<string, string> };
 };
 
-const supabase = () =>
-  createClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
-    auth: { persistSession: false },
-  });
-
 const employmentTypes = (data: Record<string, string>) =>
   [
     data.fulltime === "on" && "Vollzeit",
@@ -27,7 +21,7 @@ const employmentTypes = (data: Record<string, string>) =>
   ].filter((type): type is string => Boolean(type));
 
 async function handlePost(data: Record<string, string>) {
-  const { data: result, error } = await supabase()
+  const { data: result, error } = await createSupabaseAdmin()
     .from("jobs")
     .insert({
       categoryId: Number(data.categoryId),
@@ -38,28 +32,36 @@ async function handlePost(data: Record<string, string>) {
       isActive: false,
       isVerified: false,
       jobUrl: data.jobUrl || null,
-      listingType: data.listingType,
+      listingType: data.listingType === "offer" ? "offer" : "search",
       location: data.location || null,
       title: data.title,
       email: data.email,
-    } as Database["public"]["Tables"]["jobs"]["Insert"])
+    })
     .select()
     .single();
 
   if (error) throw error;
   logger.info({ id: result.id }, "Anzeige angelegt");
-  const mailRes = await afterPost({ result: result as MailJob });
+  const mailRes = await afterPost({ result });
   logger.info({ mailRes }, "Bestätigungsmail verschickt");
 }
 
 async function handleApply(data: Record<string, string>) {
-  const { data: job, error } = await supabase().from("jobs").select().eq("id", Number(data.jobId)).single();
+  // Nur veröffentlichte Anzeigen dürfen Nachrichten bekommen
+  const { data: job, error } = await createSupabaseAdmin()
+    .from("jobs")
+    .select()
+    .eq("id", Number(data.jobId))
+    .eq("isActive", true)
+    .eq("isVerified", true)
+    .eq("isDeleted", false)
+    .single();
 
   if (error) throw error;
   const formData: ApplyFormData = { name: data.name, email: data.email, message: data.message };
   const [mailRes, mailResSender] = await Promise.all([
-    afterApply({ job: job as MailJob, formData }),
-    afterApplySender({ job: job as MailJob, formData }),
+    afterApply({ job, formData }),
+    afterApplySender({ job, formData }),
   ]);
   logger.info({ jobId: job.id, mailRes, mailResSender }, "Nachricht weitergeleitet");
 }

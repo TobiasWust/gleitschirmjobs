@@ -8,8 +8,8 @@ import logger from "./logger";
 const PUBLIC_COLUMNS =
   "id, categoryId, company, companyUrl, created_at, description, employmentType, highlight, jobUrl, listingType, location, title";
 
-/** Supabase-Client ohne Session: die Seite hat keine Logins */
-export function createSupabase() {
+/** Öffentlicher Client (Anon-Key): darf laut RLS nur veröffentlichte Anzeigen lesen */
+function createPublicSupabase() {
   return createClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
@@ -18,7 +18,7 @@ export function createSupabase() {
 }
 
 function publishedJobs() {
-  return createSupabase()
+  return createPublicSupabase()
     .from("jobs")
     .select(PUBLIC_COLUMNS)
     .eq("isVerified", true)

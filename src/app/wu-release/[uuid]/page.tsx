@@ -1,9 +1,8 @@
 import { connection } from "next/server";
 import Link from "next/link";
 import afterRelease from "@/emails/afterRelease";
-import type { MailJob } from "@/emails/shared";
 import ResultMessage from "@/components/ResultMessage";
-import { createSupabase } from "@/lib/jobs";
+import { createSupabaseAdmin } from "@/lib/supabaseAdmin";
 import logger from "@/lib/logger";
 import { jobPath } from "@/lib/site";
 
@@ -11,7 +10,7 @@ import { jobPath } from "@/lib/site";
 export default async function ReleasePage({ params }: { params: Promise<{ uuid: string }> }) {
   await connection();
   const { uuid } = await params;
-  const supabase = createSupabase();
+  const supabase = createSupabaseAdmin();
 
   const { data: existing } = await supabase.from("jobs").select("isActive").eq("uuid", uuid).maybeSingle();
   if (existing?.isActive) {
@@ -30,7 +29,7 @@ export default async function ReleasePage({ params }: { params: Promise<{ uuid: 
   }
 
   logger.info({ id: result.id }, "Anzeige freigegeben");
-  const mailRes = await afterRelease({ result: result as MailJob });
+  const mailRes = await afterRelease({ result });
   logger.info({ mailRes }, "Veröffentlichungs-Mail verschickt");
 
   return (

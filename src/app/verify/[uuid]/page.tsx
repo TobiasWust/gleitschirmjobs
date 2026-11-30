@@ -1,14 +1,13 @@
 import { connection } from "next/server";
 import afterVerify from "@/emails/afterVerify";
-import type { MailJob } from "@/emails/shared";
 import ResultMessage from "@/components/ResultMessage";
-import { createSupabase } from "@/lib/jobs";
+import { createSupabaseAdmin } from "@/lib/supabaseAdmin";
 import logger from "@/lib/logger";
 
 export default async function VerifyPage({ params }: { params: Promise<{ uuid: string }> }) {
   await connection();
   const { uuid } = await params;
-  const supabase = createSupabase();
+  const supabase = createSupabaseAdmin();
 
   const { data: existing } = await supabase.from("jobs").select("isVerified").eq("uuid", uuid).maybeSingle();
 
@@ -21,7 +20,7 @@ export default async function VerifyPage({ params }: { params: Promise<{ uuid: s
     }
 
     logger.info({ id: result.id }, "Anzeige bestätigt");
-    const mailRes = await afterVerify({ result: result as MailJob });
+    const mailRes = await afterVerify({ result });
     logger.info({ mailRes }, "Freigabe-Mail verschickt");
   }
 
