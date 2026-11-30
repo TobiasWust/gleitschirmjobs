@@ -4,7 +4,7 @@ import { HiOutlineMegaphone, HiOutlineSparkles, HiPlus } from "react-icons/hi2";
 export default function Sidebar() {
   return (
     <aside className="flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
-      <div className="rounded-box bg-primary p-5 text-primary-content">
+      <div className="rounded-box bg-linear-to-br from-[#007f73] to-[#0b4f5c] p-5 text-white">
         <h2 className="text-lg font-bold">Personal gesucht?</h2>
         <p className="mt-1 text-sm opacity-90">
           Anzeige in zwei Minuten aufgeben. Kostenlos, ohne Konto, nach kurzer Prüfung online.

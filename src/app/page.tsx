@@ -19,7 +19,7 @@ export default async function Home() {
 
   return (
     <main>
-      <section className="relative overflow-hidden bg-gradient-to-br from-primary via-[#00958a] to-[#0b5f6e] text-white">
+      <section className="relative overflow-hidden bg-linear-to-br from-[#007f73] via-[#00897d] to-[#0b4f5c] text-white">
         <Canopy />
         <div className="relative mx-auto max-w-6xl px-4 pb-14 pt-12 sm:pt-16">
           <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm font-medium backdrop-blur">
