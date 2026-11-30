@@ -1,12 +1,13 @@
 import Link from "next/link";
+import type { Metadata } from "next";
+import PageShell from "@/components/PageShell";
+
+export const metadata: Metadata = { title: "Impressum", alternates: { canonical: "/imprint" } };
 
 export default function Imprint() {
   return (
-    <main className="py-4">
-      <div className="bg-base-200 rounded-2xl p-4 grid gap-4">
-        <div className="flex justify-between">
-          <h1 className="card-title flex-wrap">Impressum</h1>
-        </div>
+    <PageShell title="Impressum">
+      <div className="prose max-w-none prose-headings:mt-8 prose-a:text-primary">
         <p>§ 5 TMG</p>
 
         <p>Tobias Wust<br />
@@ -19,6 +20,6 @@ export default function Imprint() {
           <b>USt-IdNr.:</b> DE317980584
         </p>
       </div>
-    </main>
+    </PageShell>
   )
 }

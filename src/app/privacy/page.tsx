@@ -1,11 +1,12 @@
+import type { Metadata } from "next";
+import PageShell from "@/components/PageShell";
+export const metadata: Metadata = { title: "Datenschutzerklärung", alternates: { canonical: "/privacy" } };
+
 export default function Privacy() {
   return (
-    <main className="py-4">
-      <div className="bg-base-200 rounded-2xl p-4 grid gap-4">
-        <div className="flex justify-between">
-          <h1 className="card-title flex-wrap">Datenschutzerklärung</h1>
-        </div>
-        <h2 className="font-bold">Verantwortliche Stelle</h2>
+    <PageShell title="Datenschutzerklärung">
+      <div className="prose max-w-none prose-headings:mt-8 prose-a:text-primary">
+        <h2>Verantwortliche Stelle</h2>
         <p>Wir freuen uns über Ihren Besuch auf unserer Website. Zunächst möchten wir uns Ihnen als verantwortliche Stelle im Sinne
           des Datenschutzrechts vorstellen:</p>
 
@@ -18,8 +19,7 @@ export default function Privacy() {
 
         <p>Wir möchten Sie in Übereinstimmung mit unserer gesetzlichen Verpflichtung über die Erhebung und Verwendung ihrer personenbezogenen
           Daten informieren.</p>
-        <p></p>
-        <h2 className="font-bold">Allgemeines</h2>
+                <h2>Allgemeines</h2>
         <p>Wenn Sie unsere Website nutzen, werden personenbezogene Daten über sie erfasst. Dies kann dadurch erfolgen, dass Sie
           die Daten eigenständig eingeben – wie z. B. Ihre Mailadresse. Unser System erfasst Daten von Ihnen aber auch automatisch,
           wie etwa Ihren Besuch auf unserer Website. Dies erfolgt unabhängig davon, mit welchem Gerät oder mit welcher Software
@@ -40,7 +40,7 @@ export default function Privacy() {
           Interessen erforderlich ist; dazu gehören insbesondere unsere Interessen, das Angebot auf unserer Website zu analysieren,
           zu optimieren und abzusichern – darunter fallen vor allem eine Analyse des Nutzerverhaltens, die Erstellung von Profilen
           für Werbezwecke und die Speicherung von Zugriffsdaten sowie der Einsatz von dritten Anbietern.</p>
-        <h2 className="font-bold">Hosting</h2>
+        <h2>Hosting</h2>
         <p>Diese Website wird bei einem externen Dienstleister gehostet (Hoster). Die personenbezogenen Daten, die auf dieser Website erfasst werden, werden auf den Servern des Hosters gespeichert. Hierbei kann es sich v. a. um IP-Adressen, Kontaktanfragen, Meta- und Kommunikationsdaten, Vertragsdaten, Kontaktdaten, Namen, Websitezugriffe und sonstige Daten, die über eine Website generiert werden, handeln.</p>
         <p>Der Einsatz des Hosters erfolgt zum Zwecke der Vertragserfüllung gegenüber unseren potenziellen und bestehenden Kunden (Art. 6 Abs. 1 lit. b DSGVO) und im Interesse einer sicheren, schnellen und effizienten Bereitstellung unseres Online-Angebots durch einen professionellen Anbieter (Art. 6 Abs. 1 lit. f DSGVO).</p>
         <p>Unser Hoster wird Ihre Daten nur insoweit verarbeiten, wie dies zur Erfüllung seiner Leistungspflichten erforderlich ist und unsere Weisungen in Bezug auf diese Daten befolgen.</p>
@@ -51,7 +51,7 @@ export default function Privacy() {
         <p>Supabase, Inc., 970 Toa Payoh North #07-04, Singapore 318992, support@supabase.io</p>
         <h2>Auftragsverarbeitung</h2>
         <p>Wir haben einen Vertrag über Auftragsverarbeitung (AVV) mit Netlify und Supabase geschlossen. Dieser gewährleistet, dass dieser die personenbezogenen Daten unserer Websitebesucher nur nach unseren Weisungen und unter Einhaltung der DSGVO verarbeitet.</p>
-        <h2 className="font-bold">Nutzungsdaten</h2>
+        <h2>Nutzungsdaten</h2>
         <p>Weiter erheben wir Nutzungsdaten (zB Besuche auf der Website, Interesse an Produkten), um die Inanspruchnahme der Dienste
           auf unserer Website durch den Nutzer zu ermöglichen und abzurechnen.</p>
         <p>Eine Zusammenführung von Nutzungsdaten wird von uns nur vorgenommen, sofern und soweit dies für Abrechnungszwecke erforderlich
@@ -74,7 +74,7 @@ export default function Privacy() {
           <li>die übertragene Datenmenge.</li>
         </ul>
         <p>Diese Daten werden nur für statistische Zwecke verwendet und ermöglichen uns keine Identifikation von Ihnen als Nutzer.</p>
-        <h2 className="font-bold">Kommentare</h2>
+        <h2>Kommentare</h2>
         <p>Wenn Sie Beiträge auf unserer Seite kommentieren, speichern wir Ihre IP-Adresse, um sicherzustellen, dass nur gesetzeskonforme
           Beiträge veröffentlicht werden. Nach Durchsicht und Freigabe des Kommentars durch uns werden sie jedoch gelöscht. Ebenso
           speichern wir Ihren Kommentar sowie die anlässlich dessen von Ihnen eingegebenen Informationen (zB Nutzernamen oder
@@ -88,7 +88,7 @@ export default function Privacy() {
           Datenverarbeitung unberührt.</p>
         <p>Ihre Daten bleiben gespeichert, solange der Kommentar gespeichert ist, zur Rechtsverfolgung durch uns oder aus unseren
           sonstigen berechtigten Interessen noch erforderlich ist oder wir gesetzlich gehalten sind, Ihre Daten noch aufzubewahren.</p>
-        {/* <h2 className="font-bold">Youtube</h2>
+        {/* <h2>Youtube</h2>
         <p>Wir verwenden im Rahmen unseres berechtigten Interesses an einem technisch einwandfreien Online Angebot und seiner wirtschaftlich-effizienten
           Gestaltung und Optimierung gem. Art.6 Abs. 1 lit.f DSGVO für die Einbindung von Videos den Anbieter YouTube LLC , 901
           Cherry Avenue, San Bruno, CA 94066, USA, vertreten durch Google Inc., 1600 Amphitheatre Parkway, Mountain View, CA
@@ -109,7 +109,7 @@ export default function Privacy() {
           Einfluss. Nähere Informationen können Sie der Datenschutzerklärung von YouTube unter
           <a href="http://www.google.de/intl/de/policies/privacy/">www.google.de/intl/de/policies/privacy/</a> entnehmen. Zudem verweisen wir für den generellen Umgang mit und die Deaktivierung
           von Cookies auf unsere allgemeine Darstellung in dieser Datenschutzerklärung.</p> */}
-        <h2 className="font-bold">Google Analytics</h2>
+        <h2>Google Analytics</h2>
         <p>Wir verwenden im Rahmen unseres berechtigten Interesses an einem technisch einwandfreien Online Angebot und seiner wirtschaftlich-effizienten
           Gestaltung und Optimierung gem. Art.6 Abs. 1 lit.f DSGVO das Tool Google Analytics von Google Inc., 1600 Amphitheatre
           Parkway, Mountain View, CA 94.043 USA. Damit kann die Nutzung von Webseiten analysiert werden, dabei können aus den
@@ -137,8 +137,7 @@ export default function Privacy() {
         </p>
         <p>
           <a href="https://www.google.de/intl/de/policies/privacy/">https://www.google.de/intl/de/policies/privacy/</a>.</p>
-        <p></p>
-        {/* <h2 className="font-bold">Amazon Partnerprogramm</h2>
+                {/* <h2>Amazon Partnerprogramm</h2>
         <p>Wir verwenden im Rahmen unseres berechtigten Interesses an einem wirtschaftlichen Online Angebot gem. Art.6 Abs. 1 lit.f
           DSGVO an dem Amazon EU-Partnerprogramm der Amazon Europe Core S.à.r.l., die Amazon EU S.à.r.l, der Amazon Services
           Europe S.à.r.l. und der Amazon Media EU S.à.r.l., alle vier ansässig 5, Rue Plaetis, L-2338 Luxemburg sowie Amazon
@@ -152,7 +151,7 @@ export default function Privacy() {
         <p>Sie haben die Möglichkeit, die Setzung von Cookies auf Ihrem Rechner einzustellen oder ganz zu verhindern. Hierfür verweisen
           wir auf unsere allgemeine Darstellung zu Cookies oben in dieser Datenschutzerklärung.</p>
         <p></p> */}
-        {/* <h2 className="font-bold">Google Maps</h2>
+        {/* <h2>Google Maps</h2>
         <p>Wir verwenden im Rahmen unseres berechtigten Interesses an einem technisch einwandfreien Online Angebot und seiner wirtschaftlich-effizienten
           Gestaltung und Optimierung gem. Art.6 Abs. 1 lit.f DSGVO die Google Maps API, einen Kartendienst der Google Inc. 1600
           Amphitheatre Parkway, Mountain View, CA 94.043 USA („Google“), zur Darstellung einer interaktiven Karte.</p>
@@ -168,11 +167,11 @@ export default function Privacy() {
           oder einen Blocker installieren, der die Ausführung von Java Skripten verhindert (z. B.
           <a href="https://noscript.net">https://noscript.net</a>). Wir machen jedoch darauf aufmerksam, dass dadurch die Nutzung unserer und anderer Webseiten
           beeinträchtigt werden kann.</p>
-        <h2 className="font-bold">Werbung</h2>
+        <h2>Werbung</h2>
         <p>Vor der Zusendung von Werbung werden wir Sie, soweit es nicht um die Werbung für ähnliche Produkte geht, die sie bereits
           erworben haben, um ihre explizite Einwilligung nach Maßgabe von Art. 4 Nr. 11 DSGVO bitten. Dies erfolgt insbesondere,
           wenn Sie uns die Einwilligung zur Zusendung unseres Newsletters geben oder ein Kontaktformular ausfüllen.</p>
-        <h2 className="font-bold">Einwilligung</h2>
+        <h2>Einwilligung</h2>
         <p>Soweit wir Sie um Ihre Einwilligung bitten, Ihre Daten zu verarbeiten, werden wir Sie in klarer Sprache und leicht zugänglich
           darüber informieren, für welche Fälle Sie Ihre Einwilligung erteilen. Jede von uns erbetene Einwilligung ist freiwillig,
           jeden Vorteil, den Sie durch die Erteilung einer Einwilligung erlangen möchten, können Sie auch ohne die Einwilligung
@@ -181,7 +180,7 @@ export default function Privacy() {
           personenbezogenen Daten zu widerrufen. Dies kann durch eine formlose Mitteilung erfolgen, zB über unser Kontaktformular,
           eine Mail an die im Impressum angegebene Mail-Adresse oder einen Abmeldelink (soweit von uns angeboten). Ihr Widerruf
           berührt die Rechtmäßigkeit der bis dahin vorgenommenen Datenverarbeitung nicht.</p> */}
-        <h2 className="font-bold">Mailjet</h2>
+        <h2>Mailjet</h2>
         <p>Wir nutzen Mailjet für den Versand von Emails. Anbieter ist die Mailjet SAS, 13-13 bis, Rue de l&apos;Aubrac – 75012 Paris, Frankreich. Mailjet ist ein Dienst, mit dem der Newsletterversand organisiert und analysiert werden kann. Die von Ihnen zwecks Newsletterbezug eingegebenen Daten werden auf den Servern von Mailjet in der EU gespeichert.</p>
 
         <p>Unsere mit Mailjet versandten Newsletter ermöglichen uns die Analyse des Verhaltens der Newsletterempfänger. Hierbei kann u. a. analysiert werden, wie viele Empfänger die Newsletternachricht geöffnet haben und wie oft welcher Link im Newsletter angeklickt wurde. Mit Hilfe des sogenannten Conversion-Trackings kann außerdem analysiert werden, ob nach Anklicken des Links im Newsletter eine vorab definierte Aktion (z.B. Kauf eines Produkts auf unserer Website) erfolgt ist. Weitere Informationen zur Datenanalyse durch Mailjet-Newsletter erhalten Sie unter: mailjet.de/funktion/tracking-tools.</p>
@@ -202,12 +201,12 @@ export default function Privacy() {
           Wir haben mit Mailjet einen Vertrag zur Auftragsdatenverarbeitung abgeschlossen und setzen die strengen Vorgaben der deutschen Datenschutzbehörden bei der Nutzung von Mailjet vollständig um.</p>
 
 
-        <h2 className="font-bold">Speicherdauer</h2>
+        <h2>Speicherdauer</h2>
         <p>Ihre Daten bleiben grundsätzlich nur so lange gespeichert, wie es der Zweck der jeweiligen Datenverarbeitung erfordert.
           Eine weitergehende Speicherung kommt vor allem in Betracht, wenn dies zur Rechtsverfolgung durch uns oder aus unseren
           sonstigen berechtigten Interessen noch erforderlich ist oder wir gesetzlich gehalten sind, Ihre Daten noch aufzubewahren
           (zB im Rahmen steuerlicher Aufbewahrungsfristen, die grundsätzlich 6 oder gar 10 Jahre betragen).</p>
-        <h2 className="font-bold">Cookies</h2>
+        <h2>Cookies</h2>
         <p>Unsere Webseite benutzt im Rahmen unseres berechtigten Interesses an einem technisch einwandfreien Online Angebot und
           seiner wirtschaftlich-effizienten Gestaltung und Optimierung gem. Art.6 Abs. 1 lit.f DSGVO Cookies, damit unser Angebot
           besser, effektiver und sicherer genutzt werden kann. Cookies sind Textdateien, die auf Ihrem Computer gespeichert werden
@@ -226,7 +225,7 @@ export default function Privacy() {
           Informationen. Ein ebensolches Angebot finden Sie auf dieser US-amerikanischen Website sowie bei diesem europäischem
           Dienst.
         </p>
-        <h2 className="font-bold">Weitergabe an Dritte</h2>
+        <h2>Weitergabe an Dritte</h2>
         <p>Wir mögen Spam genauso wenig wie Sie. Wir werden daher Ihre Daten nicht an Dritte weitergeben, soweit dies nicht gesetzlich
           erlaubt ist.</p>
         <p>Eine Weitergabe Ihrer Daten kann entweder</p>
@@ -236,7 +235,7 @@ export default function Privacy() {
         <p>von einer von Ihnen erteilten Einwilligung gedeckt sein oder</p>
         <p>notwendig werden, wenn wir gem. Art. 6 Abs. 1 lit. c DSGVO von einem Staat oder einer Behörde rechtmäßig auf Herausgabe
           Ihrer Daten in Anspruch genommen werden.</p>
-        <h2 className="font-bold">Weitergabe in das Ausland, insbesondere USA</h2>
+        <h2>Weitergabe in das Ausland, insbesondere USA</h2>
         <p>Unsere Webseite nutzt für verschiedene Funktionen externe Anbieter mit Sitz außerhalb der EU. Dabei kann es insbesondere
           durch Cookies, aktive Java-Skripte und weitere Techniken zu einer Verarbeitung und Speicherung ihrer Daten außerhalb
           der EU kommen. Wir werden Ihre Daten jedoch nicht an ein Drittland weitergeben, wenn nicht von der EU-Kommission ein
@@ -251,7 +250,7 @@ export default function Privacy() {
         <p>
           <a href="http://ec.europa.eu/justice/data-protection/document/citizens-guide_en.pdf">http://ec.europa.eu/justice/data-protection/document/citizens-guide_en.pdf</a>
         </p>
-        <h2 className="font-bold">Rechte der Nutzer</h2>
+        <h2>Rechte der Nutzer</h2>
         <h3>Auskunft</h3>
         <p>Sie können von uns jederzeit kostenfrei Auskunft über die von uns über sie gespeicherten personenbezogenen Daten verlangen.
           Hierbei wird zur Verhinderung von Mißbrauch eine Identifikation Ihrer Person erforderlich.</p>
@@ -264,17 +263,17 @@ export default function Privacy() {
         <h3>Beschwerde</h3>
         <p>Soweit Sie sich durch unsere Datenverarbeitung in Ihren Rechten verletzt fühlen, können Sie bei der zuständigen Aufsichtsbehörde
           eine Beschwerde einreichen.</p>
-        <h2 className="font-bold">Änderung der Datenschutzerklärung</h2>
+        <h2>Änderung der Datenschutzerklärung</h2>
         <p>Sofern einmal eine Änderung der Datenschutzerklärung aus rechtlichen oder tatsächlichen Gründen erforderlich wird, werden
           wir diese Seite entsprechend aktualisieren. Dabei werden keine Änderungen an den vom Nutzer erteilten Einwilligungen
           vorgenommen.
         </p>
-        <h2 className="font-bold">Verschlüsselung der Dateneingabe</h2>
+        <h2>Verschlüsselung der Dateneingabe</h2>
         <p>Wenn Sie auf unserer Website Daten eingeben, sei es auf einem Kontaktformular, anlässlich einer Registrierung, des Einloggens
           oder für Zahlungszwecke, ist die Webseite, auf der Sie die Daten eingeben, verschlüsselt. Dadurch können Dritte nicht
           mitlesen, welche Daten Sie eingeben. Sie erkennen die Verschlüsselung an dem Schlosssymbol in Ihrem Browser und daran,
           dass die Adresszeile mit „https“ anstatt nur mit „http“ beginnt.</p>
       </div>
-    </main>
+    </PageShell>
   )
 }

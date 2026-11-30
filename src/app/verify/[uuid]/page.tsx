@@ -1,63 +1,32 @@
-import logger from "../../../utils/logger";
-import afterVerify from "../../../emails/afterVerify";
-import { createClient } from "../../../utils/supabase/server";
+import { connection } from "next/server";
+import afterVerify from "@/emails/afterVerify";
+import ResultMessage from "@/components/ResultMessage";
+import { createSupabaseAdmin } from "@/lib/supabaseAdmin";
+import logger from "@/lib/logger";
 
-export default async function VerifyPage({ params: { uuid } }: { params: { uuid: string } }) {
+export default async function VerifyPage({ params }: { params: Promise<{ uuid: string }> }) {
+  await connection();
+  const { uuid } = await params;
+  const supabase = createSupabaseAdmin();
 
-  const supabase = await createClient();
+  const { data: existing } = await supabase.from("jobs").select("isVerified").eq("uuid", uuid).maybeSingle();
 
-  const { data: isVerifiedData } = await supabase
-    .from('jobs')
-    .select('isVerified')
-    .eq('uuid', uuid)
-    .single();
+  if (!existing?.isVerified) {
+    const { data: result, error } = await supabase.from("jobs").update({ isVerified: true }).eq("uuid", uuid).select().single();
 
-  if (isVerifiedData?.isVerified) {
-    return (
-      <main className="py-4">
-        <div className="bg-base-200 rounded-2xl p-4 grid gap-4">
-          <div className="flex justify-between">
-            <h1 className="card-title flex-wrap">Vielen Dank</h1>
-          </div>
-          <p>Deine Emailadresse wurde bereits bestätigt.</p>
-          <p>Als nächstes werden wir deine Anzeige prüfen und dich informieren, sobald sie online ist.</p>
-        </div>
-      </main>
-    );
-  }
+    if (error) {
+      logger.error({ error, uuid }, "Anzeige konnte nicht bestätigt werden");
+      return <ResultMessage title="" error={error.message} />;
+    }
 
-  const { data: result, error } = await supabase
-    .from('jobs')
-    .update({ isVerified: true })
-    .eq('uuid', uuid)
-    .select().single();
-
-  if (error) {
-    logger.error('Error updating job:', error);
-  } else {
-    logger.info('Job updated:', result);
-
+    logger.info({ id: result.id }, "Anzeige bestätigt");
     const mailRes = await afterVerify({ result });
-    logger.info({ mailRes });
+    logger.info({ mailRes }, "Freigabe-Mail verschickt");
   }
 
   return (
-
-    <main className="py-4">
-      <div className="bg-base-200 rounded-2xl p-4 grid gap-4">
-        <div className="flex justify-between">
-          <h1 className="card-title flex-wrap">Vielen Dank</h1>
-        </div>
-        {error && <p className="
-          text-error bg-error bg-opacity-10 border border-error border-opacity-50 p-2 rounded-md
-        ">Es ist ein Fehler aufgetreten: {error.message}</p>}
-        {result?.isVerified &&
-          <div>
-            <p>Deine Emailadresse wurde erfolgreich bestätigt.</p>
-            <p>Als nächstes werden wir deine Anzeige prüfen und dich informieren, sobald sie online ist.</p>
-          </div>
-        }
-      </div>
-    </main>
+    <ResultMessage title={existing?.isVerified ? "Schon bestätigt" : "Danke, E-Mail bestätigt!"}>
+      <p>Als Nächstes prüfen wir deine Anzeige und sagen dir Bescheid, sobald sie online ist.</p>
+    </ResultMessage>
   );
 }

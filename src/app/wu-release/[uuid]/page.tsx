@@ -1,79 +1,50 @@
-import logger from "../../../utils/logger";
-import afterRelease from "../../../emails/afterRelease";
-import { createClient } from "../../../utils/supabase/server";
+import { connection } from "next/server";
+import Link from "next/link";
+import afterRelease from "@/emails/afterRelease";
+import ResultMessage from "@/components/ResultMessage";
+import { createSupabaseAdmin } from "@/lib/supabaseAdmin";
+import logger from "@/lib/logger";
+import { jobPath } from "@/lib/site";
 
-export default async function WuRelease({ params: { uuid } }: { params: { uuid: string } }) {
+/** Admin-Link aus der Freigabe-Mail: schaltet eine bestätigte Anzeige live */
+export default async function ReleasePage({ params }: { params: Promise<{ uuid: string }> }) {
+  await connection();
+  const { uuid } = await params;
+  const supabase = createSupabaseAdmin();
 
-  const supabase = await createClient();
-
-  const { data: isActiveData } = await supabase
-    .from('jobs')
-    .select('isActive')
-    .eq('uuid', uuid)
-    .single();
-
-  if (isActiveData?.isActive) {
+  const { data: existing } = await supabase.from("jobs").select("isActive").eq("uuid", uuid).maybeSingle();
+  if (existing?.isActive) {
     return (
-      <main className="py-4">
-        <div className="bg-base-200 rounded-2xl p-4 grid gap-4">
-          <div className="flex justify-between">
-            <h1 className="card-title flex-wrap">Anzeige Veröffentlicht</h1>
-          </div>
-          <p>Die Anzeige wurde bereits veröffentlicht.</p>
-        </div>
-      </main>
+      <ResultMessage title="Schon veröffentlicht">
+        <p>Die Anzeige ist bereits online.</p>
+      </ResultMessage>
     );
   }
 
-  const { data: result, error } = await supabase
-    .from('jobs')
-    .update({ isActive: true })
-    .eq('uuid', uuid)
-    .select().single();
+  const { data: result, error } = await supabase.from("jobs").update({ isActive: true }).eq("uuid", uuid).select().single();
 
   if (error) {
-    logger.error('Error updating job:', error);
-  } else {
-    logger.info('Job updated:', result);
-
-    const mailRes = await afterRelease({ result });
-    logger.info({ mailRes });
+    logger.error({ error, uuid }, "Anzeige konnte nicht freigegeben werden");
+    return <ResultMessage title="" error={error.message} />;
   }
 
-  return (
+  logger.info({ id: result.id }, "Anzeige freigegeben");
+  const mailRes = await afterRelease({ result });
+  logger.info({ mailRes }, "Veröffentlichungs-Mail verschickt");
 
-    <main className="py-4">
-      <div className="bg-base-200 rounded-2xl p-4 grid gap-4">
-        <div className="flex justify-between">
-          <h1 className="card-title flex-wrap">Anzeige Veröffentlicht</h1>
-        </div>
-        {error && <p className="
-          text-error bg-error bg-opacity-10 border border-error border-opacity-50 p-2 rounded-md
-        ">Es ist ein Fehler aufgetreten: {error.message}</p>}
-        {result?.isVerified &&
-          <div>
-            <p>Die Anzeige wurde veröffentlicht.</p>
-            <hr />
-            <p>categoryId: {result.categoryId}</p>
-            <p>company: {result.company}</p>
-            <p>companyUrl: {result.companyUrl}</p>
-            <p>created_at: {result.created_at}</p>
-            <p>description: {result.description}</p>
-            <p>employmentType: {result.employmentType}</p>
-            <p>highlight: {result.highlight}</p>
-            <p>id: {result.id}</p>
-            <p>isActive: {result.isActive}</p>
-            <p>isVerified: {result.isVerified}</p>
-            <p>jobUrl: {result.jobUrl}</p>
-            <p>listingType: {result.listingType}</p>
-            <p>location: {result.location}</p>
-            <p>title: {result.title}</p>
-            <p>uuid: {result.uuid}</p>
-            <p>isDeleted: {result.isDeleted}</p>
-            <hr />
+  return (
+    <ResultMessage title="Anzeige veröffentlicht">
+      <p>
+        <Link className="link link-primary" href={jobPath(result)}>{result.title}</Link> ist jetzt online.
+      </p>
+      <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-box bg-base-200 p-4 text-left text-sm">
+        {Object.entries(result).map(([key, value]) => (
+          <div key={key} className="contents">
+            <dt className="font-semibold">{key}</dt>
+            <dd className="break-words">{Array.isArray(value) ? value.join(", ") : String(value ?? "")}</dd>
           </div>
-        }
-      </div>
-    </main>
+        ))}
+      </dl>
+    </ResultMessage>
   );
 }
