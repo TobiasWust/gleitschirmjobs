@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HiOutlineMegaphone, HiOutlineSparkles, HiPlus } from "react-icons/hi2";
+import { HiOutlineMegaphone, HiOutlineSignal, HiOutlineSparkles, HiPlus } from "react-icons/hi2";
 
 export default function Sidebar() {
   return (
@@ -21,6 +21,23 @@ export default function Sidebar() {
         <Link href="/contact" className="link link-primary mt-3 inline-block text-sm font-semibold">
           Angebot anfragen →
         </Link>
+      </div>
+      <div className="rounded-box border border-base-300 bg-base-200/50 p-5">
+        <p className="text-xs font-bold uppercase tracking-wider opacity-60">Tipp</p>
+        <h2 className="mt-1 flex items-center gap-2 font-bold">
+          <HiOutlineSignal aria-hidden className="text-primary" /> Funkgerät einrichten?
+        </h2>
+        <p className="mt-1 text-sm opacity-75">
+          Kurze Anleitungen für PMR-, Freenet- und Amateurfunkgeräte aus Sicht eines Gleitschirm-Fluglehrers.
+        </p>
+        <a
+          href="https://www.gleitschirmfunk.de/"
+          target="_blank"
+          rel="noopener"
+          className="link link-primary mt-3 inline-block text-sm font-semibold"
+        >
+          Zu Gleitschirmfunk →
+        </a>
       </div>
       <div className="rounded-box border border-dashed border-base-300 p-5">
         <h2 className="flex items-center gap-2 font-bold">

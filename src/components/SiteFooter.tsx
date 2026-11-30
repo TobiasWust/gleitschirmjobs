@@ -18,6 +18,7 @@ const columns = [
       { href: "/contact", label: "Kontakt" },
       { href: "/privacy", label: "Datenschutz" },
       { href: "/imprint", label: "Impressum" },
+      { href: "https://www.gleitschirmfunk.de/", label: "Gleitschirmfunk" },
     ],
   },
 ];
