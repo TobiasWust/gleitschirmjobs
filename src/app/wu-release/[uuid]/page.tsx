@@ -1,5 +1,7 @@
 import { connection } from "next/server";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { isValidReleaseToken } from "@/lib/releaseToken";
 import afterRelease from "@/emails/afterRelease";
 import ResultMessage from "@/components/ResultMessage";
 import { createSupabaseAdmin } from "@/lib/supabaseAdmin";
@@ -7,9 +9,22 @@ import logger from "@/lib/logger";
 import { jobPath } from "@/lib/site";
 
 /** Admin-Link aus der Freigabe-Mail: schaltet eine bestätigte Anzeige live */
-export default async function ReleasePage({ params }: { params: Promise<{ uuid: string }> }) {
+export default async function ReleasePage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ uuid: string }>;
+  searchParams: Promise<{ token?: string }>;
+}) {
   await connection();
   const { uuid } = await params;
+  const { token } = await searchParams;
+
+  // Ohne gültige Signatur so tun, als gäbe es die Seite nicht
+  if (!isValidReleaseToken(uuid, token)) {
+    logger.warn({ uuid }, "Freigabe ohne gültiges Token versucht");
+    notFound();
+  }
   const supabase = createSupabaseAdmin();
 
   const { data: existing } = await supabase.from("jobs").select("isActive").eq("uuid", uuid).maybeSingle();
