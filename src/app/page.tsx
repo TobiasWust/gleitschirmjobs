@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { HiOutlineCheckBadge } from "react-icons/hi2";
 import { getActiveJobs } from "@/lib/jobs";
 import JobBoard from "@/components/JobBoard";
+import JobCard from "@/components/JobCard";
 import SearchInput from "@/components/SearchInput";
 import Sidebar from "@/components/Sidebar";
 
@@ -47,12 +48,28 @@ export default async function Home() {
       </section>
 
       <div className="mx-auto grid max-w-6xl gap-8 px-4 pt-8 lg:grid-cols-[1fr_18rem]">
-        <Suspense>
+        {/* Bis die Filter aus der URL im Browser feststehen: erste Seite direkt im HTML (auch für Suchmaschinen) */}
+        <Suspense fallback={<StaticJobList jobs={jobs} />}>
           <JobBoard jobs={jobs} />
         </Suspense>
         <Sidebar />
       </div>
     </main>
+  );
+}
+
+function StaticJobList({ jobs }: { jobs: Awaited<ReturnType<typeof getActiveJobs>> }) {
+  const firstPage = [...jobs].sort((a, b) => Number(Boolean(b.highlight)) - Number(Boolean(a.highlight))).slice(0, 10);
+  return (
+    <section aria-label="Anzeigen" className="min-w-0">
+      <ul className="mt-[7.5rem] flex flex-col gap-3">
+        {firstPage.map((job) => (
+          <li key={job.id}>
+            <JobCard job={job} />
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
