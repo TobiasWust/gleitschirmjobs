@@ -1,89 +1,80 @@
-// using submission-created webhook from netlify forms because it will filter out spam
+// Läuft bei jeder Netlify-Forms-Einsendung, die den Spamfilter passiert hat (Event "submission-created").
 
 import { createClient } from "@supabase/supabase-js";
 import pino from "pino";
+import type { Database } from "../../src/lib/database.types";
+import type { ApplyFormData, MailJob } from "../../src/emails/shared";
 import afterPost from "../../src/emails/afterPost";
 import afterApply from "../../src/emails/afterApply";
-import afterApplySender from "../../src/emails/afterApply_Sender";
+import afterApplySender from "../../src/emails/afterApplySender";
 
 const logger = pino();
 
-const handleReq = async (req: Request) => {
-  const data = await req.json();
-  const formName = data.payload.form_name;
+type Submission = {
+  payload: { form_name: string; data: Record<string, string> };
+};
 
-  if (!["post", "apply"].includes(formName)) {
-    return
-  }
+const supabase = () =>
+  createClient<Database>(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+    auth: { persistSession: false },
+  });
 
-  const supabase = await createClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-  );
+const employmentTypes = (data: Record<string, string>) =>
+  [
+    data.fulltime === "on" && "Vollzeit",
+    data.parttime === "on" && "Teilzeit",
+    data.freelance === "on" && "Freelance",
+  ].filter((type): type is string => Boolean(type));
 
-  if (formName === 'post') {
-    const formData = data.payload.data;
+async function handlePost(data: Record<string, string>) {
+  const { data: result, error } = await supabase()
+    .from("jobs")
+    .insert({
+      categoryId: Number(data.categoryId),
+      company: data.company,
+      companyUrl: data.companyUrl || null,
+      description: data.description,
+      employmentType: employmentTypes(data),
+      isActive: false,
+      isVerified: false,
+      jobUrl: data.jobUrl || null,
+      listingType: data.listingType,
+      location: data.location || null,
+      title: data.title,
+      email: data.email,
+    } as Database["public"]["Tables"]["jobs"]["Insert"])
+    .select()
+    .single();
 
-    const { data: result, error } = await supabase
-      .from('jobs')
-      .insert([
-        {
-          categoryId: formData.categoryId,
-          company: formData.company,
-          companyUrl: formData.companyUrl,
-          description: formData.description,
-          employmentType: [formData.fulltime === 'on' && 'Vollzeit', formData.parttime === 'on' && 'Teilzeit', formData.freelance === 'on' && 'Freelance'].filter(Boolean),
-          isActive: false,
-          isVerified: false,
-          jobUrl: formData.jobUrl,
-          listingType: formData.listingType,
-          location: formData.location,
-          title: formData.title,
-          email: formData.email,
-        },
-      ])
-      .select().single();
-    logger.info(`Form name: ${formName}`);
-    logger.info(`Form data: ${JSON.stringify(formData)}`);
-    logger.info({ result });
-
-    if (error) {
-      logger.error({ error });
-      return new Response("Error", { status: 500 });
-    }
-
-    const mailRes = await afterPost({ result });
-
-    logger.info({ mailRes });
-
-  }
-
-  if (formName === 'apply') {
-    const formData = data.payload.data;
-
-    const { data: result, error } = await supabase
-      .from('jobs')
-      .select()
-      .eq('id', formData.jobId)
-      .single();
-    logger.info(`Form name: ${formName}`);
-    logger.info(`Form data: ${JSON.stringify(formData)}`);
-    logger.info({ result });
-
-    if (error) {
-      logger.error({ error });
-      return new Response("Error", { status: 500 });
-    }
-
-    const mailRes = await afterApply({ job: await result, formData });
-    const mailResSender = await afterApplySender({ job: await result, formData });
-
-    logger.info({ mailRes });
-    logger.info({ mailResSender });
-
-  }
-  return new Response("OK", { status: 200 });
+  if (error) throw error;
+  logger.info({ id: result.id }, "Anzeige angelegt");
+  const mailRes = await afterPost({ result: result as MailJob });
+  logger.info({ mailRes }, "Bestätigungsmail verschickt");
 }
 
+async function handleApply(data: Record<string, string>) {
+  const { data: job, error } = await supabase().from("jobs").select().eq("id", Number(data.jobId)).single();
 
-export default handleReq;
+  if (error) throw error;
+  const formData: ApplyFormData = { name: data.name, email: data.email, message: data.message };
+  const [mailRes, mailResSender] = await Promise.all([
+    afterApply({ job: job as MailJob, formData }),
+    afterApplySender({ job: job as MailJob, formData }),
+  ]);
+  logger.info({ jobId: job.id, mailRes, mailResSender }, "Nachricht weitergeleitet");
+}
+
+export default async function handler(req: Request) {
+  const { payload }: Submission = await req.json();
+  logger.info({ form: payload.form_name }, "Formular eingegangen");
+
+  try {
+    if (payload.form_name === "post") await handlePost(payload.data);
+    if (payload.form_name === "apply") await handleApply(payload.data);
+  } catch (error) {
+    logger.error({ error }, "Formular konnte nicht verarbeitet werden");
+    return new Response("Error", { status: 500 });
+  }
+
+  return new Response("OK", { status: 200 });
+}

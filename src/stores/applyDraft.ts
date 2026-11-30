@@ -1,27 +1,32 @@
-import { create } from 'zustand';
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-type ApplyStore = {
-  name: string
-  email: string
-  message: string
-  setName: (name: string) => void
-  setEmail: (email: string) => void
-  setMessage: (message: string) => void
+export type ApplyDraft = {
+  name: string;
+  email: string;
+  message: string;
 };
 
-const applyStore = create(
-  persist<ApplyStore>((set) => ({
-    name: '',
-    email: '',
-    message: '',
-    setName: (name: string) => set({ name }),
-    setEmail: (email: string) => set({ email }),
-    setMessage: (message: string) => set({ message })
-  }), {
-    name: 'applyStore',
-    storage: createJSONStorage(() => localStorage)
-  })
-);
+type ApplyDraftState = ApplyDraft & {
+  update: (patch: Partial<ApplyDraft>) => void;
+  clearMessage: () => void;
+};
 
-export default applyStore;
+/** Name und E-Mail bleiben für die nächste Nachricht gespeichert */
+export const useApplyDraft = create<ApplyDraftState>()(
+  persist(
+    (set) => ({
+      name: "",
+      email: "",
+      message: "",
+      update: (patch) => set(patch),
+      clearMessage: () => set({ message: "" }),
+    }),
+    {
+      name: "applyStore",
+      storage: createJSONStorage(() => localStorage),
+      partialize: ({ name, email, message }) => ({ name, email, message }),
+      skipHydration: true,
+    },
+  ),
+);

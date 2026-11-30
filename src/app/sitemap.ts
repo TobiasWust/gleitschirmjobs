@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
-import { getActiveJobs } from "../utils/supabase/server";
-import { jobPath, SITE_URL } from "../utils/jobPath";
+import { getActiveJobs } from "@/lib/jobs";
+import { jobPath, SITE_URL } from "@/lib/site";
 
 export const revalidate = 3600;
 

@@ -1,42 +1,34 @@
-import { FormEvent, useState } from "react";
+import { type FormEvent, useState } from "react";
 
-export default function useFormSubmit() {
-  const [status, setStatus] = useState<string | null>(null);
+export type SubmitStatus = "idle" | "pending" | "ok" | "error";
+
+/** Schickt ein Formular an Netlify Forms (Spamfilter), siehe public/__forms.html */
+export default function useFormSubmit(onSuccess?: () => void) {
+  const [status, setStatus] = useState<SubmitStatus>("idle");
   const [error, setError] = useState<string | null>(null);
 
-  const handleFormSubmit = async (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    setStatus("pending");
+    setError(null);
     try {
-      setStatus('pending');
-      setError(null);
-      const myForm = event.target;
-      const formData = new FormData(myForm as HTMLFormElement);
-      const res = await fetch('/__forms.html', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData as unknown as Record<string, string>,).toString()
+      const formData = new FormData(event.currentTarget);
+      const body = new URLSearchParams(
+        [...formData.entries()].map(([key, value]) => [key, String(value)]),
+      );
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body.toString(),
       });
-      if (res.status === 200) {
-        setStatus('ok');
-      } else {
-        setStatus('error');
-        setError(`${res.status} ${res.statusText}`);
-      }
+      if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
+      setStatus("ok");
+      onSuccess?.();
     } catch (e) {
-      setStatus('error');
-      setError(`${e}`);
+      setStatus("error");
+      setError(e instanceof Error ? e.message : String(e));
     }
-  }
+  };
 
-  const handleFormSubmitTest = (event: FormEvent) => {
-    event.preventDefault();
-    const myForm = event.target;
-    const formData = new FormData(myForm as HTMLFormElement);
-    const formDataEntries = formData.entries();
-
-    const myData = Object.fromEntries(formDataEntries);
-    console.log(myData);
-  }
-
-  return { handleFormSubmit, handleFormSubmitTest, status, error };
+  return { handleSubmit, status, error };
 }

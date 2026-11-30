@@ -1,36 +1,28 @@
-import { create } from 'zustand'
-import { persist, createJSONStorage } from 'zustand/middleware'
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-type FavStore = {
+type FavoritesState = {
   favs: number[];
-  addJobId: (jobId: number) => void;
   toggleFav: (jobId: number) => void;
+  /** Entfernt gemerkte Anzeigen, die nicht mehr online sind */
   cleanUpFavs: (activeJobIds: number[]) => void;
 };
 
-export const useFav = create(
-  persist<FavStore>(
-    (set, get) => ({
+export const useFavorites = create<FavoritesState>()(
+  persist(
+    (set) => ({
       favs: [],
-      addJobId: (jobId) => {
-        if (get().favs.includes(jobId)) return;
-        set({ favs: [...get().favs, jobId] })
-      },
-      toggleFav: (jobId) => {
-        if (get().favs.includes(jobId)) {
-          set({ favs: get().favs.filter((id) => id !== jobId) })
-        } else {
-          set({ favs: [...get().favs, jobId] })
-        }
-      },
-      cleanUpFavs: (activeJobIds) => {
-        const favs = get().favs.filter((id) => activeJobIds.find((job) => job === id));
-        set({ favs });
-      }
+      toggleFav: (jobId) =>
+        set(({ favs }) => ({
+          favs: favs.includes(jobId) ? favs.filter((id) => id !== jobId) : [...favs, jobId],
+        })),
+      cleanUpFavs: (activeJobIds) =>
+        set(({ favs }) => ({ favs: favs.filter((id) => activeJobIds.includes(id)) })),
     }),
     {
-      name: 'favStore', // unique name
+      name: "favStore",
       storage: createJSONStorage(() => localStorage),
+      skipHydration: true,
     },
   ),
-)
+);

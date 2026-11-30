@@ -1,71 +1,47 @@
-'use server';
+import "server-only";
+import { cache } from "react";
+import { createClient } from "@supabase/supabase-js";
+import type { Database } from "./database.types";
+import type { ClientJob } from "./types";
+import logger from "./logger";
 
-import { createServerClient } from '@supabase/ssr'
-import { cookies } from 'next/headers'
-import { Database } from '../../types/supabase';
-import { cache } from 'react';
+const PUBLIC_COLUMNS =
+  "id, categoryId, company, companyUrl, created_at, description, employmentType, highlight, jobUrl, listingType, location, title";
 
-export async function createClient() {
-  const cookieStore = cookies()
-
-  return createServerClient<Database>(
+/** Supabase-Client ohne Session: die Seite hat keine Logins */
+export function createSupabase() {
+  return createClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-    {
-      cookies: {
-        getAll() {
-          return cookieStore.getAll()
-        },
-        setAll(cookiesToSet) {
-          try {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            )
-          } catch {
-            // The `setAll` method was called from a Server Component.
-            // This can be ignored if you have middleware refreshing
-            // user sessions.
-          }
-        },
-      },
-    }
-  )
+    { auth: { persistSession: false } },
+  );
 }
 
-export const getActiveJobs = cache(async () => {
-  const supabase = await createClient();
-  const { data: jobs } = await supabase.from("jobs")
-    .select('categoryId, company, companyUrl, created_at, description, employmentType, highlight, id, jobUrl, listingType, location, title')
-    .eq('isVerified', true)
-    .eq('isDeleted', false)
-    .eq('isActive', true)
-    .order('id', { ascending: false });
+function publishedJobs() {
+  return createSupabase()
+    .from("jobs")
+    .select(PUBLIC_COLUMNS)
+    .eq("isVerified", true)
+    .eq("isDeleted", false)
+    .eq("isActive", true);
+}
 
-  return jobs;
+export const getActiveJobs = cache(async (): Promise<ClientJob[]> => {
+  const { data, error } = await publishedJobs().order("id", { ascending: false });
+  if (error) {
+    // Werfen statt leerer Liste: Next behält dann die letzte gute Version der Seite
+    logger.error({ error }, "Anzeigen konnten nicht geladen werden");
+    throw new Error("Anzeigen konnten nicht geladen werden");
+  }
+  return data;
 });
 
-export const getJob = cache(async (id: string) => {
-  const supabase = await createClient();
-  const { data: job } = await supabase.from("jobs").select(`
-    categoryId,
-    company,
-    companyUrl,
-    created_at,
-    description,
-    employmentType,
-    highlight,
-    id,
-    isActive,
-    jobUrl,
-    listingType,
-    location,
-    title
-  `)
-    .eq("id", id)
-    .eq('isVerified', true)
-    .eq('isDeleted', false)
-    .eq('isActive', true)
-    .single();
-
-  return job;
+export const getJob = cache(async (id: string): Promise<ClientJob | null> => {
+  if (!/^\d+$/.test(id)) return null;
+  const { data, error } = await publishedJobs().eq("id", Number(id)).maybeSingle();
+  if (error) {
+    logger.error({ error, id }, "Anzeige konnte nicht geladen werden");
+    throw new Error("Anzeige konnte nicht geladen werden");
+  }
+  return data;
 });

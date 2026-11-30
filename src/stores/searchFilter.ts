@@ -1,37 +1,27 @@
-import { create } from 'zustand'
-import { persist, createJSONStorage } from 'zustand/middleware';
+import { create } from "zustand";
+import { createJSONStorage, persist } from "zustand/middleware";
 
-type SearchFilterStore = {
+type SearchFilterState = {
   searchText: string;
-  setSearchText: (searchText: string) => void;
   onlyFavs: boolean;
+  setSearchText: (searchText: string) => void;
   toggleOnlyFavs: () => void;
-  category: string;
-  setCategory: (category: string) => void;
-  listingType: string;
-  setListingType: (listingType: string) => void;
 };
 
-export const useSearchFilter = create(persist<SearchFilterStore>(
-  (set, get) => ({
-    searchText: '',
-    setSearchText: (searchText) => {
-      set({ searchText })
+/** Kategorie, Anzeigenart und Seite stehen in der URL, Suche und Merkliste hier */
+export const useSearchFilter = create<SearchFilterState>()(
+  persist(
+    (set) => ({
+      searchText: "",
+      onlyFavs: false,
+      setSearchText: (searchText) => set({ searchText }),
+      toggleOnlyFavs: () => set(({ onlyFavs }) => ({ onlyFavs: !onlyFavs })),
+    }),
+    {
+      name: "searchFilterStore",
+      storage: createJSONStorage(() => sessionStorage),
+      partialize: ({ searchText, onlyFavs }) => ({ searchText, onlyFavs }),
+      skipHydration: true,
     },
-    onlyFavs: false,
-    toggleOnlyFavs: () => {
-      set({ onlyFavs: !get().onlyFavs })
-    },
-    category: '',
-    setCategory: (category) => {
-      set({ category })
-    },
-    listingType: '',
-    setListingType: (listingType) => {
-      set({ listingType })
-    }
-  }), {
-  name: 'searchFilterStore',
-  storage: createJSONStorage(() => sessionStorage)
-})
+  ),
 );

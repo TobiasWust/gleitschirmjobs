@@ -1,42 +1,37 @@
-// mail an user mit Bewerbungsnachticht
+// Mail an Bewerbende: Kopie ihrer Nachricht
 
-import mailer from "../utils/mailer";
+import mailer, { MAIL_FROM } from "../lib/mailer";
+import { jobUrl } from "../lib/site";
+import { type ApplyFormData, escapeHtml, type MailJob, SIGNATURE_HTML, SIGNATURE_TEXT } from "./shared";
 
-const template = (job, formData) => `
-  <p>Du hast eine Nachricht an ${job.company} auf Gleitschirmjobs geschickt.</p>
-  <p>Anzeige: <a href="https://www.gleitschirmjobs.de/${job.id}">${job.title}</a></p>
-  <ul>
-    <li><strong>Name:</strong> ${formData.name}</li>
-    <li><strong>Email:</strong> ${formData.email}</li>
-    <li><strong>Nachricht:</strong> ${formData.message}</li>
-  </ul>
+export default async function afterApplySender({ job, formData }: { job: MailJob; formData: ApplyFormData }) {
+  const url = jobUrl(job);
+  const company = escapeHtml(job.company);
 
-  <p>Deine Nachricht wurde direkt an ${job.company} gesendet.</p>
-  <p>Mit besten Grüßen,<br>Dein Team von Gleitschirmjobs</p>
-`;
-
-const textTemplate = (job, formData) => `
-  Du hast eine Nachricht an ${job.company} auf Gleitschirmjobs geschickt.
-  Anzeige: ${job.title}
-  https://www.gleitschirmjobs.de/${job.id}
+  return mailer.sendMail({
+    from: MAIL_FROM,
+    to: formData.email,
+    subject: `Deine Nachricht an ${job.company} auf Gleitschirmjobs`,
+    html: `
+      <p>Du hast eine Nachricht an ${company} auf Gleitschirmjobs geschickt.</p>
+      <p>Anzeige: <a href="${url}">${escapeHtml(job.title)}</a></p>
+      <ul>
+        <li><strong>Name:</strong> ${escapeHtml(formData.name)}</li>
+        <li><strong>E-Mail:</strong> ${escapeHtml(formData.email)}</li>
+        <li><strong>Nachricht:</strong><br>${escapeHtml(formData.message).replaceAll("\n", "<br>")}</li>
+      </ul>
+      <p>Deine Nachricht wurde direkt an ${company} gesendet.</p>
+      ${SIGNATURE_HTML}`,
+    text: `Du hast eine Nachricht an ${job.company} auf Gleitschirmjobs geschickt.
+Anzeige: ${job.title}
+${url}
 
     Name: ${formData.name}
-    Email: ${formData.email}
+    E-Mail: ${formData.email}
     Nachricht: ${formData.message}
 
-  Deine Nachricht wurde direkt an ${job.company} gesendet.
+Deine Nachricht wurde direkt an ${job.company} gesendet.
 
-  Mit besten Grüßen,
-  Dein Team von Gleitschirmjobs
-`;
-
-const afterApplySender = async ({ job, formData }) => mailer.sendMail({
-  from: '"Gleitschirmjobs" <kontakt@gleitschirmjobs.de>',
-  to: formData.email,
-  subject: `Deine Nachricht an ${job.company} auf Gleitschirmjobs`,
-  text: textTemplate(job, formData),
-  html: template(job, formData),
-});
-
-export default afterApplySender;
-
+${SIGNATURE_TEXT}`,
+  });
+}

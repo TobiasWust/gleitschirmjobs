@@ -1,46 +1,44 @@
-// mail an user, dass email bestätigt werden muss
+// Mail an Inserierende: neue Nachricht zu ihrer Anzeige
 
-import mailer from "../utils/mailer";
+import mailer, { MAIL_FROM } from "../lib/mailer";
+import { jobUrl } from "../lib/site";
+import { type ApplyFormData, deleteUrl, escapeHtml, type MailJob, SIGNATURE_HTML, SIGNATURE_TEXT } from "./shared";
 
-const template = (job, formData) => `
-  <p>${formData.name} hat dir eine Nachricht auf Gleitschirmjobs geschickt.</p>
-  <p>Deine Anzeige: <a href="https://www.gleitschirmjobs.de/${job.id}">${job.title}</a></p>
-  <ul>
-    <li><strong>Name:</strong> ${formData.name}</li>
-    <li><strong>Email:</strong> ${formData.email}</li>
-    <li><strong>Nachricht:</strong> ${formData.message}</li>
-  </ul>
+export default async function afterApply({ job, formData }: { job: MailJob; formData: ApplyFormData }) {
+  const url = jobUrl(job);
+  const name = escapeHtml(formData.name);
 
-  <p>Mit besten Grüßen,<br>Dein Team von Gleitschirmjobs</p>
-  <br>
-  <p>Diese Anzeige ist nicht mehr akutell?<br>
-  <a href="https://gleitschirmjobs.de/delete/${job.uuid}">Anzeige löschen</a></p>
-`;
+  return mailer.sendMail({
+    from: MAIL_FROM,
+    to: job.email,
+    replyTo: formData.email,
+    subject: `Neue Nachricht von ${formData.name} auf Gleitschirmjobs`,
+    html: `
+      <p>${name} hat dir eine Nachricht auf Gleitschirmjobs geschickt.</p>
+      <p>Deine Anzeige: <a href="${url}">${escapeHtml(job.title)}</a></p>
+      <ul>
+        <li><strong>Name:</strong> ${name}</li>
+        <li><strong>E-Mail:</strong> ${escapeHtml(formData.email)}</li>
+        <li><strong>Nachricht:</strong><br>${escapeHtml(formData.message).replaceAll("\n", "<br>")}</li>
+      </ul>
+      <p>Du kannst direkt auf diese E-Mail antworten.</p>
+      ${SIGNATURE_HTML}
+      <br>
+      <p>Diese Anzeige ist nicht mehr aktuell?<br>
+      <a href="${deleteUrl(job)}">Anzeige löschen</a></p>`,
+    text: `${formData.name} hat dir eine Nachricht auf Gleitschirmjobs geschickt.
+Deine Anzeige: ${job.title}
+${url}
 
-const textTemplate = (job, formData) => `
-  ${formData.name} hat dir eine Nachricht auf Gleitschirmjobs geschickt.
-  Deine Anzeige: ${job.title}
-  https://www.gleitschirmjobs.de/${job.id}
-  
     Name: ${formData.name}
-    Email: ${formData.email}
+    E-Mail: ${formData.email}
     Nachricht: ${formData.message}
-  
-  Mit besten Grüßen,
-  Dein Team von Gleitschirmjobs
 
-  Diese Anzeige ist nicht mehr akutell?
-  Anzeige löschen: https://gleitschirmjobs.de/delete/${job.uuid}
-`;
+Du kannst direkt auf diese E-Mail antworten.
 
-const afterApply = async ({ job, formData }) => mailer.sendMail({
-  from: '"Gleitschirmjobs" <kontakt@gleitschirmjobs.de>',
-  to: job.email,
-  replyTo: formData.email,
-  subject: `Neue Nachricht von ${formData.name} auf Gleitschirmjobs`,
-  text: textTemplate(job, formData),
-  html: template(job, formData),
-});
+${SIGNATURE_TEXT}
 
-export default afterApply;
-
+Diese Anzeige ist nicht mehr aktuell?
+Anzeige löschen: ${deleteUrl(job)}`,
+  });
+}

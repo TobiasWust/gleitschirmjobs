@@ -1,32 +1,97 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-:root:has(
-    :is(
-        .modal-open,
-        .modal:target,
-        .modal-toggle:checked + .modal,
-        .modal[open]
-      )
-  ) {
-  scrollbar-gutter: unset;
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+@plugin "daisyui" {
+  themes: false;
 }
 
-html, body {
-  overflow-x: clip;
+/* Namen bleiben myLight/myDark, damit gespeicherte Einstellungen weiter gelten */
+@plugin "daisyui/theme" {
+  name: "myLight";
+  default: true;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f3f7f7;
+  --color-base-300: #e3ecec;
+  --color-base-content: #11292a;
+  --color-primary: #007f73;
+  --color-primary-content: #ffffff;
+  --color-secondary: #48eddd;
+  --color-secondary-content: #00332e;
+  --color-accent: #ffc700;
+  --color-accent-content: #3a2c00;
+  --color-neutral: #12312f;
+  --color-neutral-content: #e6f2f1;
+  --color-info: #0284c7;
+  --color-info-content: #ffffff;
+  --color-success: #15803d;
+  --color-success-content: #ffffff;
+  --color-warning: #d97706;
+  --color-warning-content: #ffffff;
+  --color-error: #dc2626;
+  --color-error-content: #ffffff;
+  --radius-selector: 2rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
 }
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
+@plugin "daisyui/theme" {
+  name: "myDark";
+  prefersdark: true;
+  color-scheme: dark;
+  --color-base-100: #0d1819;
+  --color-base-200: #122223;
+  --color-base-300: #1b3031;
+  --color-base-content: #d9e8e7;
+  --color-primary: #48eddd;
+  --color-primary-content: #00332e;
+  --color-secondary: #007f73;
+  --color-secondary-content: #ffffff;
+  --color-accent: #ffc700;
+  --color-accent-content: #3a2c00;
+  --color-neutral: #071011;
+  --color-neutral-content: #cfe2e0;
+  --color-info: #38bdf8;
+  --color-info-content: #04222f;
+  --color-success: #4ade80;
+  --color-success-content: #052e14;
+  --color-warning: #fbbf24;
+  --color-warning-content: #3a2600;
+  --color-error: #f87171;
+  --color-error-content: #3b0909;
+  --radius-selector: 2rem;
+  --radius-field: 0.625rem;
+  --radius-box: 1rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
 }
 
-.tooltip:before {
-  max-width: 10rem;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* dark: gilt für das gewählte Dark-Theme und für System-Dark ohne eigene Wahl */
+@custom-variant dark {
+  &:where([data-theme="myDark"], [data-theme="myDark"] *) {
+    @slot;
   }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]), :root:not([data-theme]) *) {
+      @slot;
+    }
+  }
+}
+
+@theme {
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --color-wuorange: #f68714;
+}
+
+html {
+  overflow-x: clip;
+  scroll-padding-top: 5rem;
+}
+
+/* Kein Springen der Seite, wenn ein Dialog die Scrollbar ausblendet */
+:root:has(.modal[open]) {
+  scrollbar-gutter: unset;
 }
