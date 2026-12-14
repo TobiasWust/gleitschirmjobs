@@ -1,18 +1,18 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { HiOutlineArrowTopRightOnSquare, HiOutlineCalendar, HiOutlineGlobeAlt } from "react-icons/hi2";
 import ApplyForm from "@/components/ApplyForm";
 import BackLink from "@/components/BackLink";
 import FavButton from "@/components/FavButton";
 import { CategoryBadge, EmploymentBadges, ListingTypeBadge, Location } from "@/components/JobMeta";
 import { getJob } from "@/lib/jobs";
-import { jobPath, SITE_URL } from "@/lib/site";
+import { jobPath, jobSlug, SITE_URL } from "@/lib/site";
 import { formatDate, isDemoJob } from "@/lib/format";
 import type { ClientJob } from "@/lib/types";
 
 export const revalidate = 60;
 
-type Props = { params: Promise<{ id: string }> };
+type Props = { params: Promise<{ id: string; slug?: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params;
@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${job.title} – ${job.company}`,
     description,
     alternates: { canonical: jobPath(job) },
+    // Demoanzeigen zeigen nur, wie eine Anzeige aussieht, und gehören nicht in die Suche
+    ...(isDemoJob(job) && { robots: { index: false, follow: true } }),
     openGraph: { title: `${job.title} – ${job.company}`, description, url: jobPath(job), type: "article" },
   };
 }
@@ -55,10 +57,20 @@ function jobPostingSchema(job: ClientJob) {
   };
 }
 
+function safeDecode(value: string) {
+  try {
+    return decodeURIComponent(value);
+  } catch {
+    return value;
+  }
+}
+
 export default async function JobPage({ params }: Props) {
-  const { id } = await params;
+  const { id, slug } = await params;
   const job = await getJob(id);
   if (!job) notFound();
+  // Ohne oder mit altem Slug (z. B. mit Sonderzeichen) per 301 auf die kanonische Adresse
+  if (!slug || safeDecode(slug) !== jobSlug(job)) permanentRedirect(jobPath(job));
 
   const schema = jobPostingSchema(job);
 
