@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
-import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
+import GoatCounter from "@/components/GoatCounter";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import StoreHydration from "@/components/StoreHydration";
@@ -56,8 +56,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </div>
         <SiteFooter />
         <StoreHydration />
+        <GoatCounter />
       </body>
-      <GoogleAnalytics gaId="G-E1TYV6R9DM" />
     </html>
   );
 }

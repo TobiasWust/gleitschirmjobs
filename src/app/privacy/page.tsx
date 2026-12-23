@@ -109,34 +109,18 @@ export default function Privacy() {
           Einfluss. Nähere Informationen können Sie der Datenschutzerklärung von YouTube unter
           <a href="http://www.google.de/intl/de/policies/privacy/">www.google.de/intl/de/policies/privacy/</a> entnehmen. Zudem verweisen wir für den generellen Umgang mit und die Deaktivierung
           von Cookies auf unsere allgemeine Darstellung in dieser Datenschutzerklärung.</p> */}
-        <h2>Google Analytics</h2>
-        <p>Wir verwenden im Rahmen unseres berechtigten Interesses an einem technisch einwandfreien Online Angebot und seiner wirtschaftlich-effizienten
-          Gestaltung und Optimierung gem. Art.6 Abs. 1 lit.f DSGVO das Tool Google Analytics von Google Inc., 1600 Amphitheatre
-          Parkway, Mountain View, CA 94.043 USA. Damit kann die Nutzung von Webseiten analysiert werden, dabei können aus den
-          Daten pseudonyme Profile der Nutzer erstellt werden. Dazu werden von Google verschiedene Techniken angewandt, unter
-          anderem auch Cookies auf Ihrem Computer gespeichert. Diese speichern Informationen über die Nutzung unserer Seite,
-          die wir zur Verbesserung unseres Angebotes einsetzen.</p>
-        <p>Die von Google erhobenen Daten werden von Google in Staaten außerhalb der EU, insbesondere die USA, übermittelt. Google
-          hat sich dem Privacy Shield Framework unterworfen, nähere Informationen zu Ihren Rechten daraus finden Sie unter</p>
-        <p>
-          <a href="http://ec.europa.eu/justice/data-protection/document/citizens-guide_en.pdf">http://ec.europa.eu/justice/data-protection/document/citizens-guide_en.pdf</a>
-        </p>
-        <p>Wir haben ergänzende Vorkehrungen getroffen, um einen angemessenen Schutz ihrer Daten möglichst sicherzustellen. Wir
-          anonymisieren Ihre IP-Adresse vor der Übertragung an Google. Dies erfolgte durch Aktivierung der Funktion Anonymizelp()
-          innerhalb des Google Analytics Tracking Codes.</p>
-        <p>Weiter haben wir mit Google einen Vertrag zur Auftragsdatenverarbeitung geschlossen, wonach Google Ihre Daten nicht mit
-          anderen von Google erhobenen Daten zusammenführen wird, um Ihre Identität zu ermitteln.</p>
-        <p>Sofern Ihnen dies nicht ausreicht, können sie darüber hinaus unter dem Link</p>
-        <p>
-          <a href="http://tools.google.com/dlpage/gaoptout?hl=de">http://tools.google.com/dlpage/gaoptout?hl=de</a>
-        </p>
-        <p>das Browser-Plugin von Google zur Sperrung von Google Analytics herunterladen und installieren, womit die Erfassung und
-          Weitergabe ihrer personenbezogenen Daten durch Google blockiert wird.</p>
-        <p>Wenn Sie sich über die Vorkehrungen von Google zum Datenschutz informieren möchten, benutzen Sie bitte den folgenden
-          Link:
-        </p>
-        <p>
-          <a href="https://www.google.de/intl/de/policies/privacy/">https://www.google.de/intl/de/policies/privacy/</a>.</p>
+        <h2>Besucherstatistik mit GoatCounter</h2>
+        <p>Um zu erkennen, welche Seiten genutzt werden, verwenden wir GoatCounter. Beim Aufruf einer Seite lädt Ihr Browser ein
+          Script von gc.zgo.at und sendet eine Zählung an gleitschirmjobs.goatcounter.com. Übertragen werden die aufgerufene
+          Adresse, der Seitentitel, die Website, von der Sie gekommen sind, die Bildschirmgröße sowie technisch bedingt Ihre
+          IP-Adresse und die Browser-Kennung (User-Agent). Seiten zum Bestätigen und Löschen von Anzeigen werden nicht gezählt.</p>
+        <p>GoatCounter setzt keine Cookies, speichert keine IP-Adressen dauerhaft und bildet keine Profile über mehrere Websites
+          hinweg. Wir sehen nur zusammengefasste Zahlen, zum Beispiel Seitenaufrufe, Herkunftsseiten, Browser, Bildschirmgrößen
+          und Länder. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist es, die Nutzung unseres
+          Angebots zu verstehen und es zu verbessern. Näheres finden Sie in der{" "}
+          <a href="https://www.goatcounter.com/help/privacy" rel="noopener">Datenschutzerklärung von GoatCounter</a>.</p>
+        <p>Wenn Sie nicht gezählt werden möchten, können Sie gc.zgo.at mit einem Inhaltsblocker sperren. Die Website funktioniert
+          dann ganz normal.</p>
                 {/* <h2>Amazon Partnerprogramm</h2>
         <p>Wir verwenden im Rahmen unseres berechtigten Interesses an einem wirtschaftlichen Online Angebot gem. Art.6 Abs. 1 lit.f
           DSGVO an dem Amazon EU-Partnerprogramm der Amazon Europe Core S.à.r.l., die Amazon EU S.à.r.l, der Amazon Services
@@ -206,25 +190,11 @@ export default function Privacy() {
           Eine weitergehende Speicherung kommt vor allem in Betracht, wenn dies zur Rechtsverfolgung durch uns oder aus unseren
           sonstigen berechtigten Interessen noch erforderlich ist oder wir gesetzlich gehalten sind, Ihre Daten noch aufzubewahren
           (zB im Rahmen steuerlicher Aufbewahrungsfristen, die grundsätzlich 6 oder gar 10 Jahre betragen).</p>
-        <h2>Cookies</h2>
-        <p>Unsere Webseite benutzt im Rahmen unseres berechtigten Interesses an einem technisch einwandfreien Online Angebot und
-          seiner wirtschaftlich-effizienten Gestaltung und Optimierung gem. Art.6 Abs. 1 lit.f DSGVO Cookies, damit unser Angebot
-          besser, effektiver und sicherer genutzt werden kann. Cookies sind Textdateien, die auf Ihrem Computer gespeichert werden
-          und bestimmte Daten über ihr Nutzerverhalten auf unserer Seite speichern, damit etwa ein ihrer bisherigen Nutzung entsprechendes
-          Angebot gemacht werden kann. Dabei kann es sich einmal um so genannte „Session-Cookies“ handeln, die zum Ende Ihres
-          Besuches auf unserer Webseite automatisch gelöscht werden. Es gibt aber auch Cookies, die dauerhaft auf ihrem Computer
-          gespeichert werden, sofern sie diese nicht löschen. Dann ist es uns möglich, Ihren Browser beim nächsten Aufruf unserer
-          Webseite wieder zu erkennen und ihnen Angebote zu machen, die ihrer bisherigen Nutzung unserer Webseite entsprechen.</p>
-        <p>Ihr Browser ermöglicht Ihnen, die Verwendung von Cookies ganz oder im Einzelfall zu verhindern. Bitte informieren Sie
-          sich dazu in der Bedienungsanleitung für ihren Browser. Die Sperrung von Cookies kann die Funktion unserer und anderer
-          von ihnen besuchter Webseiten einschränken.</p>
-        <p>Die Speicherung von Cookies in Ihrem Browser können Sie dauerhaft verhindern, indem sie das anschließend verlinkte Plugin
-          herunterladen und installieren. Hier finden Sie dazu nähere Informationen.</p>
-        <p>Ebenso können Sie die Nutzung von Cookies durch Drittanbieter Ihnen gegenüber dadurch verhindern, dass sie auf der Deaktivierungsseite
-          der Network Advertising Initiative gemäß der dortigen Anleitung ihren Opt-out erklären. Hier finden Sie dazu nähere
-          Informationen. Ein ebensolches Angebot finden Sie auf dieser US-amerikanischen Website sowie bei diesem europäischem
-          Dienst.
-        </p>
+        <h2>Cookies und lokaler Speicher</h2>
+        <p>Unsere Website setzt keine Cookies. Ihre Merkliste, Ihre Entwürfe für Anzeigen und Bewerbungen und die dort
+          eingegebenen Kontaktdaten werden im lokalen Speicher Ihres Browsers abgelegt, damit sie beim nächsten Besuch noch da
+          sind. Ihre Sucheinstellungen bleiben nur gespeichert, bis Sie den Tab schließen. Sie können alles jederzeit löschen,
+          indem Sie in Ihrem Browser die Websitedaten entfernen.</p>
         <h2>Weitergabe an Dritte</h2>
         <p>Wir mögen Spam genauso wenig wie Sie. Wir werden daher Ihre Daten nicht an Dritte weitergeben, soweit dies nicht gesetzlich
           erlaubt ist.</p>
@@ -237,7 +207,7 @@ export default function Privacy() {
           Ihrer Daten in Anspruch genommen werden.</p>
         <h2>Weitergabe in das Ausland, insbesondere USA</h2>
         <p>Unsere Webseite nutzt für verschiedene Funktionen externe Anbieter mit Sitz außerhalb der EU. Dabei kann es insbesondere
-          durch Cookies, aktive Java-Skripte und weitere Techniken zu einer Verarbeitung und Speicherung ihrer Daten außerhalb
+          durch aktive Java-Skripte und weitere Techniken zu einer Verarbeitung und Speicherung ihrer Daten außerhalb
           der EU kommen. Wir werden Ihre Daten jedoch nicht an ein Drittland weitergeben, wenn nicht von der EU-Kommission ein
           vergleichbarer Datenschutz wie in der festgestellt ist oder Sie uns informiert Ihre Einwilligung gegeben haben oder
           wir mit dem Anbieter die Standardvertragsklauseln zum Schutz Ihrer Daten vereinbart haben. Für die USA ist mit dem
